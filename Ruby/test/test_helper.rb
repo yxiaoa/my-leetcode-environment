@@ -17,8 +17,12 @@ end
 def run_tests(test_cases, function)
   test_cases.each_with_index do |(input, expected), index|
     output = function.call(*input)
-    if expected != output
+    unless expected == output
       $fail_cnt += 1
+      if expected.respond_to?(:to_a) && output.respond_to?(:to_a)
+        expected = expected.to_a
+        output = output.to_a
+      end
       puts "Input #{index} expect #{expected}, actual #{output}"
     else
       $pass_cnt += 1
@@ -28,7 +32,7 @@ def run_tests(test_cases, function)
 end
 
 def assert_equal(expected, actual)
-  if expected != actual
+  unless expected == actual
     $fail_cnt += 1
     puts "Expected #{expected}, but got #{actual}"
   else
