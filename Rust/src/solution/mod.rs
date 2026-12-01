@@ -24,6 +24,7 @@ pub mod minimum_operations;
 pub mod elevator_requests;
 pub mod count_points;
 pub mod minimum_chairs;
+pub mod left_right_difference;
 
 // Re-export the main items from base.rs
 pub use base::Solution;
